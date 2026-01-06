@@ -11,35 +11,56 @@ function getComputerChoice() {
 }
 
 function getHumanChoice() {
-  return prompt("Choose between rock, paper, scissors", "rock");
+  return prompt("Choose between rock, paper, scissors");
 }
 
-humanScore = 0;
-computerScore = 0;
+function playGames(round = 5) {
+  humanScore = 0;
+  computerScore = 0;
+  function playRound(humanChoice, computerChoice) {
+    humanChoice = getHumanChoice().toLowerCase();
+    computerChoice = getComputerChoice();
 
-function playRound(humanChoice, computerChoice) {
-  humanChoice = humanChoice.toLowerCase();
+    let roundResult;
 
-  if (humanChoice === "rock" && computerChoice === "paper") {
-    computerScore += 1;
-    return `"You lose! Paper beats Rock"`;
-  } else if (humanChoice === "paper" && computerChoice === "scissors") {
-    computerScore += 1;
-    return `"You lose! Scissors beats Paper"`;
-  } else if (humanChoice === "scissors" && computerChoice === "rock") {
-  computerScore += 1;
-  return `"You lose! Rock beats Scissors`
-} else if(humanChoice === "rock" && computerChoice === "scissors") {
-  humanScore += 1;
-  return `"You Win! Rock beats Scissors`
-} else if(humanChoice === "paper" && computerChoice === "rock") {
-  humanScore += 1;
-  return `"You Win! Paper beats Rock`
-} else if(humanChoice === "scissors" && computerChoice === "paper") {
-  humanScore += 1;
-  return `"You Win! Scissors beats Paper`
-} else {
-    return 'Draw!'
+    if (humanChoice === "rock" && computerChoice === "paper") {
+      computerScore += 1;
+      roundResult =`"You lose! Paper beats Rock"`;
+      console.log(roundResult);
+    } else if (humanChoice === "paper" && computerChoice === "scissors") {
+      computerScore += 1;
+      roundResult = `"You lose! Scissors beats Paper"`;
+      console.log(roundResult);
+    } else if (humanChoice === "scissors" && computerChoice === "rock") {
+      computerScore += 1;
+      roundResult= `"You lose! Rock beats Scissors"`;
+      console.log(roundResult);
+    } else if (humanChoice === "rock" && computerChoice === "scissors") {
+      humanScore += 1;
+      roundResult = `"You Win! Rock beats Scissors"`;
+      console.log(roundResult);
+    } else if (humanChoice === "paper" && computerChoice === "rock") {
+      humanScore += 1;
+      roundResult = `"You Win! Paper beats Rock"`;
+      console.log(roundResult);
+    } else if (humanChoice === "scissors" && computerChoice === "paper") {
+      humanScore += 1;
+      roundResult = `"You Win! Scissors beats Paper"`;
+      console.log(roundResult);
+    } else {
+      roundResult = '"Draw!"';
+      console.log(roundResult);
+    }
+  }
+  for (let i = 1; i <= round; i++) {
+    playRound();
+  }
+  
+  if(humanScore > computerScore) {
+    return `You Won The Game!. You beat the computer your score is ${humanScore} and computer ${computerScore} after ${round} rounds.`
+  } else if(humanScore < computerScore) {
+    return `You Lost The Game!. Computer beats your score is ${humanScore} and computer's score is ${computerScore} after ${round} rounds.`
+  } else {
+    return `The Game is a Draw you and computer have the same score ${humanScore} for ${round} rounds`
+  }
 }
-}
-
