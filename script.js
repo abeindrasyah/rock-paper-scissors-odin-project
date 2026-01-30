@@ -1,5 +1,5 @@
 function getComputerChoice() {
-  let randomNum = Math.floor(Math.random() * 10) + 1;
+  let randomNum = Math.floor(Math.random() * 10);
 
   if (randomNum <= 3) {
     return "rock";
@@ -52,15 +52,15 @@ function playGames(round = 5) {
       console.log(roundResult);
     }
   }
-  for (let i = 1; i <= round; i++) {
+  for (let i = 1; i <= round; i++) {j
     playRound();
   }
   
   if(humanScore > computerScore) {
-    return `You Won The Game!. You beat the computer your score is ${humanScore} and computer ${computerScore} after ${round} rounds.`
+    return `You Won The Game!. You beat the computer. Your score is ${humanScore} and computer ${computerScore} after ${round} rounds.`
   } else if(humanScore < computerScore) {
-    return `You Lost The Game!. Computer beats your score is ${humanScore} and computer's score is ${computerScore} after ${round} rounds.`
+    return `You Lost The Game!. Computer beats you. Your score is ${humanScore} and computer's score is ${computerScore} after ${round} rounds.`
   } else {
-    return `The Game is a Draw you and computer have the same score ${humanScore} for ${round} rounds`
+    return `The Game is a Draw. You and computer have the same score ${humanScore} for ${round} rounds`
   }
 }
